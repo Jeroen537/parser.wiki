@@ -18,29 +18,21 @@ We define a `tuple` (s, p, o) as a pattern that:
     * the first representing the `subject`
     * the second representing the `property` 
     * the third representing the `object`
-    * terminated by:
-      * a dot `.`, ending the tuple definition.
-      * a '}', ending the tuple definition.
-      * a semicolon `;`, followed by a `tuple` (p, o) that consists of two elements.
-      * a comma `,`, followed by a `tuple` (o) that consists of one element.
+    * terminated by `standard termination`
   * two elements,
     * the first representing the `property` 
     * the second representing the `object`
     * the `subject` being defined by:
-      * either a blank node (in *label form* `_:lblxyz` or in *abbreviated form* `[]`)
+      * either a `blank node` (in *label form* `_:lblxyz` or in *abbreviated form* `[]`)
       * or the subject from its enclosing `tuple`
-    * terminated by:
-      * a dot `.`, ending the tuple definition.
-      * a '}', ending the tuple definition.
-      * a semicolon `;`, followed by a `tuple` (p, o) that consists of two elements.
-      * a comma `,`, followed by a `tuple` (o) that consists of one element.
+    * terminated by `standard termination`
   * one element,
     * representing the `object`
-    * the `property` being defined by
+    * the `property` being defined by the property from its enclosing `tuple`
     * the `subject` being defined by:
-      * either a blank node (in *label form* `_:lblxyz` or in *abbreviated form* `[]`)
+      * either a `blank node` (in *label form* `_:lblxyz` or in *abbreviated form* `[]`)
       * or the subject from its enclosing `tuple`
-    * terminated by:
+    * terminated by `standard termination`
 
 
 `standard termination` refers to:
@@ -49,7 +41,9 @@ We define a `tuple` (s, p, o) as a pattern that:
 * a semicolon `;`, to share its `subject` with the following binary `tuple` (p, o) (see: [common subjects](https://www.w3.org/TR/sparql11-query/#predObjLists)).
 * a comma `,`, to share its `subject` `predicate` pair with the following unary `tuple` (o) that consists of one element (see: [common predicates](https://www.w3.org/TR/sparql11-query/#objLists)).
 
+`blank node` act as variables https://www.w3.org/TR/sparql11-query/#QSynBlankNodes
    
+We currently exclude the possibility of [RDF Collections](https://www.w3.org/TR/sparql11-query/#collections) to be part of a `tuple`.
 
 
 # Pseudocode
