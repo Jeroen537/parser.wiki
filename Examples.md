@@ -1,5 +1,9 @@
 # Example sparql query
 
+## Purpose
+The scenario is to support an application that monitors all patients that are deemed critical. This particular query selects a predetermined subset of those patients that (i) are less than 5 months old, i.e., newborns, and (ii) have a temperature measure that is higher than 37.0 degrees Centigrade. Hence, prior knowledge defines the correct interpretation of the values that are put into the query. 
+
+## Query specification
 We make use of the following example sparql query:
 
     PREFIX ns:     <http://ds.tno.nl>  
@@ -11,15 +15,9 @@ We make use of the following example sparql query:
         ?p a foaf:Person .  
         ?p ns:hasTemp ?t .  
         ?p ns:hasAge ?a .  
-         ?t a ns:TempInC .  
-         FILTER ( (datatype(?t) = xsd:float) &&  
-                     ( ?t > 37.0 ) &&  
-                     ( ?a < 37.0 )   
+         FILTER ( ( ?t > 37.0 ) &&  
+                  ( ?a < 5.0 )   
                  ).  
     }  
 
-# Example 1 - Translating a subject or object into another one
-# Purpose
-
-To translate a class, representing temperature and named `temperature`, to a class that also represents temperature, but named differently as `Temperatuur`.
 
