@@ -57,18 +57,18 @@ Consider the following pseudo code:
     tuples = tree.searchTuple(s = None, p = None, o = "ns:TempInC")
 
     if tuples is empty: end
+
     // iterate over the tuples
     for t in tuples
         // do something with this tuple
         render(t)
-        // operate on the tuple that has bound a variable to the object
-        if isVar(t.s):
-            // fetch the value that relates to this variable
-            
-        t.o.update(myTran)
 
-    newValue = EDOAL.entity.transformation(var.value())
-    var.update(newValue)
+
+Subsequently, we need to get the values that are mentioned in the query. The tuple and the value have in common a variable that is bound in the tuple, and used in the relational expression. A definition for this is $TBD. Based on this, we can then finalise the conversion as:
+
+    var = t.s                                         // here the magic happens
+    newValue = convertFromCtoF(var.value())           // my particular conversion operation
+    var.value.update(newValue)                        // already existing method to change, in place, an element
  
 
 ***
