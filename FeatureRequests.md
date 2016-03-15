@@ -15,43 +15,57 @@ We define a `tuple` (s, p, o) as a pattern that:
 * occurs within a `TriplesBlock`<sup>(1)</sup>;
 * consists, in its rendering separated by spaces, of either:
   * three elements, 
-    * the first representing the `subject`
-    * the second representing the `property` 
-    * the third representing the `object`
-    * terminated by `standard termination`
+    * the first representing the `subject`,
+    * the second representing the `property`, 
+    * the third representing the `object`, and
+    * terminated by `standard termination`.
   * two elements,
-    * the first representing the `property` 
-    * the second representing the `object`
+    * the first representing the `property`, 
+    * the second representing the `object`,
     * the `subject` being defined by:
-      * either a `blank node` (in *label form* `_:lblxyz` or in *abbreviated form* `[]`)
-      * or the subject from its enclosing `tuple`
-    * terminated by `standard termination`
+      * either a `blank node`,
+      * or the subject from its enclosing `tuple`, and
+    * terminated by `standard termination`.
   * one element,
-    * representing the `object`
-    * the `property` being defined by the property from its enclosing `tuple`
+    * representing the `object`,
+    * the `property` being defined by the property from its enclosing `tuple`,
     * the `subject` being defined by:
-      * either a `blank node` (in *label form* `_:lblxyz` or in *abbreviated form* `[]`)
-      * or the subject from its enclosing `tuple`
-    * terminated by `standard termination`
+      * either a `blank node`,
+      * or the subject from its enclosing `tuple`, and
+    * terminated by `standard termination`.
 
+Supporting definitions refer to:
+* a `standard termination`, being either:
+  * a dot `.`, ending the tuple definition,
+  * a '}', ending the tuple definition,
+  * a semicolon `;`, to share its `subject` with the following binary `tuple` (p, o) (see: [common subjects](https://www.w3.org/TR/sparql11-query/#predObjLists)), or
+  * a comma `,`, to share its `subject` `predicate` pair with the following unary `tuple` (o) that consists of one element (see: [common predicates](https://www.w3.org/TR/sparql11-query/#objLists)).
+* a `blank node`, which:
+  * act as unnamed variables, only representing a `subject` or an `object`
+  * are represented either in  *label form* `_:lblxyz` or in *abbreviated form* `[]`, and
+  * and can occur in two different structure: see [Syntax for Blank Nodes](https://www.w3.org/TR/sparql11-query/#QSynBlankNodes)
 
-`standard termination` refers to:
-* a dot `.`, ending the tuple definition.
-* a '}', ending the tuple definition.
-* a semicolon `;`, to share its `subject` with the following binary `tuple` (p, o) (see: [common subjects](https://www.w3.org/TR/sparql11-query/#predObjLists)).
-* a comma `,`, to share its `subject` `predicate` pair with the following unary `tuple` (o) that consists of one element (see: [common predicates](https://www.w3.org/TR/sparql11-query/#objLists)).
-
-`blank node` act as variables https://www.w3.org/TR/sparql11-query/#QSynBlankNodes
-   
 We currently exclude the possibility of [RDF Collections](https://www.w3.org/TR/sparql11-query/#collections) to be part of a `tuple`.
 
 
-# Pseudocode
+## Use of the `tuple`
+Consider the following pseudo code:  
 
+    // parse the query
     tree = parseQuery(query)
-    Tc = tree.searchElement("ns:TempInC")
-    if Tc is empty: end
-    var = Tc.getSubjectPath()
+    // fetch the tuples that match a specific pattern; arg=None or arg unspecified represent a wildcard
+    tuples = tree.searchTuple(s = None, p = None, o = "ns:TempInC")
+
+    if tuples is empty: end
+    // iterate over the tuples
+    for t in tuples
+        // do something with this tuple
+        render(t)
+        // operate on the tuple that has bound a variable to the object
+        if isVar(t.s):
+            // fetch the value that relates to this variable
+            
+        t.o.update(myTran)
 
     newValue = EDOAL.entity.transformation(var.value())
     var.update(newValue)
