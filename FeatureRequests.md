@@ -54,7 +54,7 @@ Skipped for the moment, not applicable yet;
 * input   : a list of 
   * prefix:name patterns, where ':name' is optional, defining what is considered relevant,
   * OR none if all tuples are considered relevant;
-* return  : a list of tuples, where each element of a tuple represents a node in the tree, or None if nothing is found.   
+* return  : a list of tuples, where each element of a tuple represents a node in the tree, or None if nothing is found. Note that, when assuming a tuple to represent a BGP, a BGP can always be reduced to a triple (`s`, `p`, `o`). Hence, the `,` and `;` constructs as allowed by sparql are removed in the resulting tuples.  
 
 
 ### Query Modifiers
