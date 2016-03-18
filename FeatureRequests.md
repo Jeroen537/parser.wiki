@@ -29,33 +29,35 @@ A sparql-query is structured as follows:
 We will need to have the ability to parse the query into a graph, and subsequently query the graph for basic information in relation to the above anatomy. 
 
 ### Prefix Declaration 
-** Parse the query **
+**Parse the query**
 * function: Parse the query into a (tree)graph
 * input   : a string representation of a sparql query, in accordance to the [W3C SPARQL 1.1 specification](https://www.w3.org/TR/sparql11-overview/) 
 * return  : the query as tree;
 
-** Get prefixes**: there is no need, yet, for identifying the relevant prefixes, since these are considered (i) known by the alignment, and (ii) introduces state to the parser, which should be deferred as long as possible;  
+**Get prefixes**:  
+There is no need, yet, for identifying the relevant prefixes, since these are considered (i) known by the alignment, and (ii) introduces state to the parser, which should be deferred as long as possible;  
 
 ### Dataset Definition
-**Req-DD**  : Skipped for the moment, not applicable yet;  
+Skipped for the moment, not applicable yet;  
 
 ### Result Clause
-** Get the query result type**:  
+**Get the query result type**:  
 * function: Get the type of result for this query, 
 * return  : one out of {`SELECT`, `CONSTRUCT`, `ASK`, `DESCRIBE`}   
 
 ### Query Pattern
-** Search for BGP's **:  
-* function: Search for relevant BGP's, 
-* input   : a list of prefixes for what is considered relevant, 
-* return  : a list of `(s, p, o)`, with `s`, `p`, `o`, as nodes, where for each BGP at least one of the nodes is either prefixed with one of the input prefixes, or member of the `BASE`.   
+**Search for `tuple`s**:  
+* function: Search for relevant [[tuples|FeatureRequests#definition-of-a-tuple-pattern]] `(s, p, o)` in the Query Pattern, such that at least one of the nodes in a tuple is:
+  * EITHER prefixed with one of the input prefixes, 
+  * OR member of the `BASE`.
+* input   : a list of prefixes for what is considered relevant, or none if all are considered relevant;
+* return  : a list of `(s, p, o)`, with `s`, `p`, `o` as nodes in the tree.   
 
-A [BGP](https://www.w3.org/TR/rdf-sparql-query/#BasicGraphPatterns) 
 
 ### Query Modifiers
 **Search for value restrictions**:   
-* function: search for restrictions that are [[associated][Examples#association-between-entity-and-restrictions] with the given entity;
-* input   : an entity, i.e., one of the nodes `s`, `p`, `o` of a BGP;
+* function: search for restrictions that are [[associated|Examples#association-between-entity-and-restrictions]] with the given entity;
+* input   : an entity, i.e., one of the nodes `s`, `p`, `o` of a `tuple`;
 * return  : a list of [Relational Expression's](https://www.w3.org/TR/rdf-sparql-query/#rRelationalExpression).
 
 ### Association between entity and restrictions
@@ -67,17 +69,17 @@ An entity (or more precisely, one of the nodes `s`, `p`, `o` of a BGP), is consi
     1. one node represents a terminal Conditional Operation,
   1. OR the restriction represents one node that has one child node that represents a [BuiltInCall]
 
-There is an issue with this definition since this only captures the _direct_ association. _Indirect_ associations, where _?v_ and _?w_ exist such that _?v_ is bound to the entity, _?w_ is part of the restriction, and both are somehow associated, will not be matched with this definition. Note that this issue is in fact a recursive issue. An example of a non-recursive issue is an association between both such as
+There is an issue with this definition since this only captures the _direct_ association. _Indirect_ associations, where _?v_ and _?w_ exist such that _?v_ is bound to the entity, _?w_ is part of the restriction, and both are somehow associated, will not be matched with this definition. Note that this issue is of recursive nature. An example of an association between both `?v` and `?w` is:
 
 ```
-?v rdf:value ?w
+?v rdf:value ?w .
 ...
 FILTER (?w < 37.0)
 ```
 
 ### Definition of a `tuple` pattern
 
-We assume for now that a `tuple` actually means a basic graph pattern [BGP)[https://www.w3.org/TR/rdf-sparql-query/#BasicGraphPatterns]
+We assume for now that a `tuple` actually means a basic graph pattern ([BGP](https://www.w3.org/TR/rdf-sparql-query/#BasicGraphPatterns)). 
 
 We define a `tuple` (s, p, o) as a pattern that:
 * occurs within a `TriplesBlock`<sup>(1)</sup>;
