@@ -49,9 +49,12 @@ Skipped for the moment, not applicable yet;
 **Search for `tuple`s**:  
 * function: Search for relevant [[tuples|FeatureRequests#definition-of-a-tuple-pattern]] `(s, p, o)` in the Query Pattern, such that at least one of the nodes in a tuple is:
   * EITHER prefixed with one of the input prefixes, 
+  * OR matches exactly a node name "prefix:name"
   * OR member of the `BASE`.
-* input   : a list of prefixes for what is considered relevant, or none if all are considered relevant;
-* return  : a list of `(s, p, o)`, with `s`, `p`, `o` as nodes in the tree.   
+* input   : a list of 
+  * prefix:name patterns, where ':name' is optional, defining what is considered relevant,
+  * OR none if all tuples are considered relevant;
+* return  : a list of tuples, where each element of a tuple represents a node in the tree, or None if nothing is found.   
 
 
 ### Query Modifiers
@@ -61,8 +64,8 @@ Skipped for the moment, not applicable yet;
 * return  : a list of [Relational Expression's](https://www.w3.org/TR/rdf-sparql-query/#rRelationalExpression).
 
 ### Association between entity and restrictions
-An entity (or more precisely, one of the nodes `s`, `p`, `o` of a BGP), is considered to be _associated_ with a restriction (or more precisely, a [Relational Expression](https://www.w3.org/TR/rdf-sparql-query/#rRelationalExpression)), if a variable `?v` exists such that:
-1. `?v` is bound to the entity (i.e., `?v` and the entity are part of at least one BGP), AND
+An entity (or more precisely, one of the nodes `s`, `p`, `o` of a `tuple`), is considered to be _associated_ with a restriction (or more precisely, a [Relational Expression](https://www.w3.org/TR/rdf-sparql-query/#rRelationalExpression)), if a variable `?v` exists such that:
+1. `?v` is bound to the entity (i.e., `?v` and the entity are part of at least one `tuple`), AND
 1. `?v` is part of the restriction, i.e., 
   1. EITHER the restriction represents a node that has three child nodes, such that:
     1. one node represents a terminal [VAR] being `?v`, AND
@@ -105,25 +108,21 @@ We define a `tuple` (s, p, o) as a pattern that:
       * or the subject from its enclosing `tuple`, and
     * terminated by `standard termination`.
 
-Supporting definitions refer to:
+where:
 * a `standard termination`, being either:
   * a dot `.`, a closing curly braces `}` or normal closing brace `)`, ending the tuple definition,
   * a semicolon `;`, to share its `subject` with the following binary `tuple` (p, o) (see: [common subjects](https://www.w3.org/TR/sparql11-query/#predObjLists)), or
   * a comma `,`, to share its `subject` `predicate` pair with the following unary `tuple` (o) that consists of one element (see: [common predicates](https://www.w3.org/TR/sparql11-query/#objLists)).
-* a `blank node`, which:
-  * act as unnamed variables, only representing a `subject` or an `object`
-  * are represented either in  *label form* `_:lblxyz` or in *abbreviated form* `[]`, and
-  * and can occur in two different structure: see [Syntax for Blank Nodes](https://www.w3.org/TR/sparql11-query/#QSynBlankNodes)
+* a `blank node`:
+  * acts as unnamed variables, only representing a `subject` or an `object`,
+  * is represented either in **label form** `_:lblxyz` or in **abbreviated form** `[]`, 
+  * and can occur in two different structure: see [Syntax for Blank Nodes](https://www.w3.org/TR/sparql11-query/#QSynBlankNodes).
 
 We currently exclude the possibility of [RDF Collections](https://www.w3.org/TR/sparql11-query/#collections) to be part of a `tuple`.
 
 ## Feature: matching patterns in the query tree
 
-The purpose is to find a mechanism to match a specific pattern in the sparql tree, without making use of the BNF of sparql. So we do not want the user of the parser to gain intimate knowledge of the language grammar, i.e., [sparql grammar](https://www.w3.org/TR/sparql11-query/#grammar), to search the graph for specific elements.
-
-### Objective
-The objective of the task is to find a `tuple` pattern.
-
+The purpose is to find a mechanism to match a specific pattern, i.e., a `tuple` in the sparql tree, without making use of the BNF of sparql. So we do not want the user of the parser to gain intimate knowledge of the language grammar, i.e., [sparql grammar](https://www.w3.org/TR/sparql11-query/#grammar), to search the graph for specific elements.
 
 
 ### Use of the `tuple`
@@ -136,8 +135,8 @@ Consider the following pseudo code that finds all the Literals in the query that
     
     // parse the query
     tree = parseQuery(Qry)
-    // fetch the tuples that match a specific pattern; arg=None or unspecified represent a wildcard
-    tuples = tree.searchBGP(s = None, p = None, o = "ns:TempInC")
+    // fetch the tuples that match a specific "prefix:name" pattern. Without argument represent a wildcard
+    tuples = tree.searchTuple("ns:TempInC")
 
     if tuples is empty: end
 
