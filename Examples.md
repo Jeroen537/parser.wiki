@@ -105,15 +105,20 @@ In order to follow the above steps, we will need to have the ability to parse th
 **Req-PD.1**: 
 * function: Parse the query, 
 * return  : the query as tree;
+
 **Req-PD.2**: there is no need, yet, for identifying the relevant prefixes, since these are (i) known to by the alignment, and (ii) introduce state to the parser, which should be deferred as long as possible;  
+
 **Req-DD**  : Skipped for this case;  
-**Req-RC.1**: 
+
+**Req-RC.1**:  
 * function: Get the type of result for this query, 
 * return  : one out of {`SELECT`, `CONSTRUCT`, `ASK`, `DESCRIBE`}   
-**Req-QP.1**: 
+
+**Req-QP.1**:  
 * function: Search for relevant BGP's, 
 * input   : a list of prefixes for what is considered relevant, 
 * return  : a list of `(s, p, o)`, with `s`, `p`, `o`, as nodes, where for each BGP at least one of the nodes is either prefixed with one of the input prefixes, or member of the `BASE`.   
+
 **Req-QM.1**:   
 * function: search for restrictions that are [[associated][Examples#association-between-entity-and-restrictions] with the given entity;
 * input   : an entity, i.e., one of the nodes `s`, `p`, `o` of a BGP;
