@@ -1,15 +1,83 @@
 # Discussions towards clear specification of new funtionality
 
-# Feature: matching patterns in the query tree
+Before we dive into the new features, firstly some ground explanations and assumptions.
 
-The purpose is to find a mechanism to match a specific pattern in the sparql tree, without making use of the BNF of sparql. So we do not want the user of the parser to gain intimate knowledge of the language grammar, i.e., [sparql grammar](https://www.w3.org/TR/sparql11-query/#grammar), to search the graph for specific elements.
+## Anatomy of a sparql query
+A sparql-query is structured as follows:
 
-## Objective
-The objective of the task is to find a `tuple` pattern.
+1. **Prefix Declarations:**
+ * BASE
+ * PREFIX 
+1. **Dataset Definition:**
+ * FROM
+ * FROM NAMED 
+1. **Result Clause:**
+ * SELECT
+ * CONSTRUCT
+ * DESCRIBE
+ * ASK 
+1. **Query Pattern:**
+ * WHERE 
+1. **Query Modifiers:**
+ * ORDER BY
+ * LIMIT
+ * OFFSET
+ * DISTINCT
+ * REDUCED 
 
-## Definition of a `tuple` pattern
+## Feature: Basic functions to address this anatomy
+We will need to have the ability to parse the query into a graph, and subsequently query the graph for basic information in relation to the above anatomy. 
 
-Although we probably imply the same, we do not want to define a `tuple` as RDF-triples, but in terms of the structure of the sparql-graph. Therefore, I assume for now that a `tuple` actually means a basic graph pattern [BGP)[https://www.w3.org/TR/rdf-sparql-query/#BasicGraphPatterns]
+### Prefix Declaration 
+** Parse the query **
+* function: Parse the query into a (tree)graph
+* input   : a string representation of a sparql query, in accordance to the [W3C SPARQL 1.1 specification](https://www.w3.org/TR/sparql11-overview/) 
+* return  : the query as tree;
+
+** Get prefixes**: there is no need, yet, for identifying the relevant prefixes, since these are considered (i) known by the alignment, and (ii) introduces state to the parser, which should be deferred as long as possible;  
+
+### Dataset Definition
+**Req-DD**  : Skipped for the moment, not applicable yet;  
+
+### Result Clause
+** Get the query result type**:  
+* function: Get the type of result for this query, 
+* return  : one out of {`SELECT`, `CONSTRUCT`, `ASK`, `DESCRIBE`}   
+
+### Query Pattern
+** Search for BGP's **:  
+* function: Search for relevant BGP's, 
+* input   : a list of prefixes for what is considered relevant, 
+* return  : a list of `(s, p, o)`, with `s`, `p`, `o`, as nodes, where for each BGP at least one of the nodes is either prefixed with one of the input prefixes, or member of the `BASE`.   
+
+A [BGP](https://www.w3.org/TR/rdf-sparql-query/#BasicGraphPatterns) 
+
+### Query Modifiers
+**Search for value restrictions**:   
+* function: search for restrictions that are [[associated][Examples#association-between-entity-and-restrictions] with the given entity;
+* input   : an entity, i.e., one of the nodes `s`, `p`, `o` of a BGP;
+* return  : a list of [Relational Expression's](https://www.w3.org/TR/rdf-sparql-query/#rRelationalExpression).
+
+### Association between entity and restrictions
+An entity (or more precisely, one of the nodes `s`, `p`, `o` of a BGP), is considered to be _associated_ with a restriction (or more precisely, a [Relational Expression](https://www.w3.org/TR/rdf-sparql-query/#rRelationalExpression)), if a variable `?v` exists such that:
+1. `?v` is bound to the entity (i.e., `?v` and the entity are part of at least one BGP), AND
+1. `?v` is part of the restriction, i.e., 
+  1. EITHER the restriction represents a node that has three child nodes, such that:
+    1. one node represents a terminal [VAR] being `?v`, AND
+    1. one node represents a terminal Conditional Operation,
+  1. OR the restriction represents one node that has one child node that represents a [BuiltInCall]
+
+There is an issue with this definition since this only captures the _direct_ association. _Indirect_ associations, where _?v_ and _?w_ exist such that _?v_ is bound to the entity, _?w_ is part of the restriction, and both are somehow associated, will not be matched with this definition. Note that this issue is in fact a recursive issue. An example of a non-recursive issue is an association between both such as
+
+```
+?v rdf:value ?w
+...
+FILTER (?w < 37.0)
+```
+
+### Definition of a `tuple` pattern
+
+We assume for now that a `tuple` actually means a basic graph pattern [BGP)[https://www.w3.org/TR/rdf-sparql-query/#BasicGraphPatterns]
 
 We define a `tuple` (s, p, o) as a pattern that:
 * occurs within a `TriplesBlock`<sup>(1)</sup>;
@@ -37,8 +105,7 @@ We define a `tuple` (s, p, o) as a pattern that:
 
 Supporting definitions refer to:
 * a `standard termination`, being either:
-  * a dot `.`, ending the tuple definition,
-  * a '}', ending the tuple definition,
+  * a dot `.`, a closing curly braces `}` or normal closing brace `)`, ending the tuple definition,
   * a semicolon `;`, to share its `subject` with the following binary `tuple` (p, o) (see: [common subjects](https://www.w3.org/TR/sparql11-query/#predObjLists)), or
   * a comma `,`, to share its `subject` `predicate` pair with the following unary `tuple` (o) that consists of one element (see: [common predicates](https://www.w3.org/TR/sparql11-query/#objLists)).
 * a `blank node`, which:
@@ -48,8 +115,16 @@ Supporting definitions refer to:
 
 We currently exclude the possibility of [RDF Collections](https://www.w3.org/TR/sparql11-query/#collections) to be part of a `tuple`.
 
+## Feature: matching patterns in the query tree
 
-## Use of the `tuple`
+The purpose is to find a mechanism to match a specific pattern in the sparql tree, without making use of the BNF of sparql. So we do not want the user of the parser to gain intimate knowledge of the language grammar, i.e., [sparql grammar](https://www.w3.org/TR/sparql11-query/#grammar), to search the graph for specific elements.
+
+### Objective
+The objective of the task is to find a `tuple` pattern.
+
+
+
+### Use of the `tuple`
 Consider the following pseudo code that finds all the Literals in the query that are related to a known object "ns.TempInC":  
 
     INPUT:
