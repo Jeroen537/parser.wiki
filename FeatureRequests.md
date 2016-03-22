@@ -120,7 +120,7 @@ where:
 
 We currently exclude the possibility of [RDF Collections](https://www.w3.org/TR/sparql11-query/#collections) to be part of a `tuple`.
 
-The lexical definition is shown by its [BNF generation rules|BNFGenerationRules]
+The lexical definition is shown by its [[BNF generation rules|BNFGenerationRules]]
 
 ## Feature: matching patterns in the query tree
 
