@@ -34,8 +34,10 @@ We will need to have the ability to parse the query into a graph, and subsequent
 * input   : a string representation of a sparql query, in accordance to the [W3C SPARQL 1.1 specification](https://www.w3.org/TR/sparql11-overview/) 
 * return  : the query as tree;
 
-**Get prefixes**:  
-There is no need, yet, for identifying the relevant prefixes, since these are considered (i) known by the alignment, and (ii) introduces state to the parser, which should be deferred as long as possible;  
+**Render with prefix expansion**
+* function: on rendering an element in the tree, replace the prefix wioth its full namespace
+* input   : This is an option to the existing render(), hence render(expansion=True) 
+* return  : the rendered element, with its namespace expanded.
 
 ### Dataset Definition
 Skipped for the moment, not applicable yet;  
