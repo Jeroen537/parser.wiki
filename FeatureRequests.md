@@ -42,12 +42,12 @@ We will need to have the ability to parse the query into a graph, and subsequent
 ### Dataset Definition
 Skipped for the moment, not applicable yet;  
 
-### Result Clause
+### Result Clause -- by Paul
 **Get the query result type**:  
 * function: Get the type of result for this query, 
 * return  : one out of {`SELECT`, `CONSTRUCT`, `ASK`, `DESCRIBE`}   
 
-### Query Pattern
+### Query Pattern -- by Paul
 **Search for `tuple`s**:  
 * function: Search for relevant [[tuples|FeatureRequests#definition-of-a-tuple-pattern]] `(s, p, o)` in the Query Pattern, such that at least one of the nodes in a tuple is:
   * EITHER prefixed with one of the input prefixes, 
