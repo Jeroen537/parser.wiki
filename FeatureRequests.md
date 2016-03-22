@@ -25,10 +25,10 @@ A sparql-query is structured as follows:
  * DISTINCT
  * REDUCED 
 
-## Feature: Basic functions to address this anatomy
+# Feature: Basic functions to address this anatomy
 We will need to have the ability to parse the query into a graph, and subsequently query the graph for basic information in relation to the above anatomy. 
 
-### Prefix Declaration 
+## Prefix Declaration 
 **Parse the query**
 * function: Parse the query into a (tree)graph
 * input   : a string representation of a sparql query, in accordance to the [W3C SPARQL 1.1 specification](https://www.w3.org/TR/sparql11-overview/) 
@@ -39,16 +39,17 @@ We will need to have the ability to parse the query into a graph, and subsequent
 * input   : This is an option to the existing render(), hence render(expansion=True) 
 * return  : the rendered element, with its namespace expanded.
 
-### Dataset Definition
+## Dataset Definition
 Skipped for the moment, not applicable yet;  
 
-### Result Clause -- by Paul
-**Get the query result type**:  
+## Result Clause
+
+**Get the query result type**:  -- By Paul
 * function: Get the type of result for this query, 
 * return  : one out of {`SELECT`, `CONSTRUCT`, `ASK`, `DESCRIBE`}   
 
-### Query Pattern -- by Paul
-**Search for `tuple`s**:  
+## Query Pattern
+**Search for `tuple`s**:  -- by Paul
 * function: Search for relevant [[tuples|FeatureRequests#definition-of-a-tuple-pattern]] `(s, p, o)` in the Query Pattern, such that at least one of the nodes in a tuple is:
   * EITHER prefixed with one of the input prefixes, 
   * OR matches exactly a node name "prefix:name"
@@ -59,7 +60,7 @@ Skipped for the moment, not applicable yet;
 * return  : a list of tuples, where each element of a tuple represents a node in the tree, or None if nothing is found. Note that, when assuming a tuple to represent a BGP, a BGP can always be reduced to a triple (`s`, `p`, `o`). Hence, the `,` and `;` constructs as allowed by sparql are removed in the resulting tuples.  
 
 
-### Query Modifiers
+## Query Modifiers
 **Search for value restrictions**:   
 * function: search for restrictions that are [[associated|Examples#association-between-entity-and-restrictions]] with the given entity;
 * input   : an entity, i.e., one of the nodes `s`, `p`, `o` of a `tuple`;
@@ -124,12 +125,12 @@ We currently exclude the possibility of [RDF Collections](https://www.w3.org/TR/
 
 The lexical definition is shown by its [[BNF generation rules|BNFGenerationRules]]
 
-## Feature: matching patterns in the query tree
+# Feature: matching patterns in the query tree
 
 The purpose is to find a mechanism to match a specific pattern, i.e., a `tuple` in the sparql tree, without making use of the BNF of sparql. So we do not want the user of the parser to gain intimate knowledge of the language grammar, i.e., [sparql grammar](https://www.w3.org/TR/sparql11-query/#grammar), to search the graph for specific elements.
 
 
-### Use of the `tuple`
+## Use of the `tuple`
 Consider the following pseudo code that finds all the Literals in the query that are related to a known object "ns.TempInC":  
 
     INPUT:
