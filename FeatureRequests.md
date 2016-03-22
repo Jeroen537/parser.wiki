@@ -120,6 +120,8 @@ where:
 
 We currently exclude the possibility of [RDF Collections](https://www.w3.org/TR/sparql11-query/#collections) to be part of a `tuple`.
 
+The lexical definition is shown by its [BNF generation rules|BNFGenerationRules]
+
 ## Feature: matching patterns in the query tree
 
 The purpose is to find a mechanism to match a specific pattern, i.e., a `tuple` in the sparql tree, without making use of the BNF of sparql. So we do not want the user of the parser to gain intimate knowledge of the language grammar, i.e., [sparql grammar](https://www.w3.org/TR/sparql11-query/#grammar), to search the graph for specific elements.
